@@ -1,6 +1,6 @@
 ---
 name: channel-playlist-research
-description: Use when the user wants to resolve a channel handle, browse a channel's recent or full upload history (including Shorts, live streams or its most popular videos), see its playlists, community posts or banner, search inside one channel's videos, list every video in a playlist, find videos related to one, or read a video's estimated dislikes. Calls get_channel_latest_videos, search_channel_videos, list_channel_videos, list_channel_playlists, list_channel_posts, get_channel_banner, list_playlist_videos, get_related_videos and get_video_dislikes from the bundled getyoutubetranscript.com MCP server (REST API fallback available) - every call costs 1 credit per successful call (per page when paginated); only `get_credits` is free.
+description: Use when the user wants to resolve a channel handle, browse a channel's recent or full upload history (including Shorts, live streams or its most popular videos), see its playlists, community posts or banner, get its lifetime views, join date and country or its subscriber and view growth over time, search inside one channel's videos, list every video in a playlist, find videos related to one, or read a video's estimated dislikes. Calls get_channel_latest_videos, search_channel_videos, list_channel_videos, list_channel_playlists, list_channel_posts, get_channel_banner, get_channel_about, get_channel_history, list_playlist_videos, get_related_videos and get_video_dislikes from the bundled getyoutubetranscript.com MCP server (REST API fallback available) - every call costs 1 credit per successful call (per page when paginated); only `get_credits` is free.
 ---
 
 # Channel & playlist research
@@ -26,8 +26,12 @@ If the `youtube-transcript` MCP server is connected, use whichever tool matches 
 | `list_channel_playlists({ channel \| continuation })` | The channel's playlists (pass an `id` to `list_playlist_videos`) | 1 credit/page |
 | `list_channel_posts({ channel \| continuation })` | The channel's community posts | 1 credit/page |
 | `get_channel_banner({ channel })` | Banner (original and every crop size) and avatar | 1 credit |
+| `get_channel_about({ channel })` | Exact lifetime views and video count, subscribers, join date, country, links | 1 credit |
+| `get_channel_history({ channel, days? })` | Daily subscribers, views and video count, oldest first; for a channel nobody looked up before, this call records today's numbers as the first point and starts tracking it | 1 credit |
 | `get_related_videos({ video_url })` | The videos YouTube suggests next to a video | 1 credit |
 | `get_video_dislikes({ video_url })` | Estimated likes and dislikes (YouTube no longer publishes dislikes) | 1 credit |
+| `get_video_details({ video_url })` | Views, likes, upload date, length, tags, description and channel | 1 credit |
+| `get_video_comments({ video_url, continuation? })` | A page of top comments; send the same `video_url` with `continuation` for the next page | 1 credit/page |
 | `search_channel_videos({ channel, query \| continuation })` | Search within one channel's videos | 1 credit/page |
 | `list_playlist_videos({ playlist \| continuation })` | Every video in a playlist | 1 credit/page |
 
@@ -45,8 +49,12 @@ Same base URL and auth as `fetch-transcript` (`https://getyoutubetranscript.com/
 | `GET /channel/playlists?channel=@mkbhd` (or `&continuation=`) | `channel` or `continuation` | 1 credit/page |
 | `GET /channel/posts?channel=@mkbhd` (or `&continuation=`) | `channel` or `continuation` | 1 credit/page |
 | `GET /channel/banner?channel=@mkbhd` | `channel` | 1 credit |
+| `GET /channel/about?channel=@mkbhd` | `channel` | 1 credit |
+| `GET /channel/history?channel=@mkbhd&days=90` | `channel`, `days` (1-3650, default 365) | 1 credit |
 | `GET /video/related?v=<id or URL>` | `v` | 1 credit |
 | `GET /video/dislikes?v=<id or URL>` | `v` | 1 credit |
+| `GET /video?v=<id or URL>` | `v` | 1 credit |
+| `GET /video/comments?v=<id or URL>` | `v`, plus `continuation` (with the same `v`) | 1 credit/page |
 | `GET /channel/search?channel=@mkbhd&q=iphone` (or `&continuation=`) | `channel`+`q`, or `continuation` | 1 credit/page |
 | `GET /playlist?list=<id or URL>` (or `&continuation=`) | `list` or `continuation` | 1 credit/page |
 
