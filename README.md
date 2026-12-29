@@ -34,6 +34,8 @@ hermes mcp add youtube-transcript --url https://getyoutubetranscript.com/api/mcp
 
 Plans and credits are on the [pricing page](https://getyoutubetranscript.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=hermes-plugin).
 
+The [step-by-step Hermes Agent guide](https://getyoutubetranscript.com/integrations/hermes-agent?utm_source=github&utm_medium=readme&utm_campaign=hermes-plugin) covers both setups and answers common questions.
+
 ## Try it
 
 ```text
