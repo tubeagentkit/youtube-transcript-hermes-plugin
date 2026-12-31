@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "getyoutubetranscript",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "YouTube transcripts with timestamps, video search, channel and playlist browsing through the GetYouTubeTranscript remote MCP server, plus four skills for fetching, searching, summarizing and researching channels.",
   "author": {
     "name": "TubeAgentKit",
