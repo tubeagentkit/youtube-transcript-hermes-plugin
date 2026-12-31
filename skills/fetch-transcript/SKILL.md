@@ -20,7 +20,7 @@ If the `youtube-transcript` MCP server (bundled with this plugin) is connected, 
 ```
 get_youtube_transcript({
   video_url: "<the URL or 11-char video ID the user gave>",
-  language: "en",          // optional, defaults to "en" - only set if the user asked for a specific language
+  language: "en",          // optional, defaults to "en" - set it to the language spoken in the video when that is not English, or to the one the user asked for
   send_metadata: true,      // optional, defaults to true
   timestamps: false,        // optional, defaults to false - set true when the user wants timestamps, wants to find or quote where something is said, or wants a timeline or chapter breakdown
   translate: "es",          // optional - only when the user wants the text in another language; omit otherwise
@@ -31,6 +31,8 @@ get_youtube_transcript({
 With `timestamps: true`, each caption line comes back on its own line starting with its start time, like `[0:03] some text` (`h:mm:ss` past an hour). Same credit cost.
 
 With `translate` set to a language code (`es`, `zh-CN`, ...), the transcript comes back machine-translated, one caption line at a time so timestamps stay aligned, and the header gains `## Translated to: es (machine translation)`. Same credit cost. Tell the user it is a machine translation, and quote the original when exact wording matters.
+
+When the video is in another language (its title usually shows it), pass that language, e.g. `ja`: `en` can return YouTube's automatic English captions, which are a translation of what was said. If you only have that English text, say it is a translation before you quote it as the speaker's words.
 
 ### Videos with no captions (AI transcripts)
 
